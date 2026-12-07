@@ -151,10 +151,10 @@ left join products by_code on by_code.code = t.product_code
 order by t.id;
      id      | product_code | product_id |         resolved_product_id          | resolved_product_code | price | currency 
 -------------+--------------+------------+--------------------------------------+-----------------------+-------+----------
- LAB04-OLD-1 | SINGLE       |            | 46721e3a-e95c-4278-be47-513dcb039d27 | SINGLE                | 36.00 | DKK
- TICKET-1    | SINGLE       |            | 46721e3a-e95c-4278-be47-513dcb039d27 | SINGLE                | 36.00 | DKK
- TICKET-2    | SINGLE       |            | 46721e3a-e95c-4278-be47-513dcb039d27 | SINGLE                | 36.00 | DKK
- TICKET-3    | DAY          |            | 37d52661-85e5-4636-b35e-5f1380701ea6 | DAY                   | 65.00 | DKK
+ LAB04-OLD-1 | SINGLE       |            | c81c3855-0919-4b34-adf4-7394a8a817fd | SINGLE                | 36.00 | DKK
+ TICKET-1    | SINGLE       |            | c81c3855-0919-4b34-adf4-7394a8a817fd | SINGLE                | 36.00 | DKK
+ TICKET-2    | SINGLE       |            | c81c3855-0919-4b34-adf4-7394a8a817fd | SINGLE                | 36.00 | DKK
+ TICKET-3    | DAY          |            | 124190db-604e-491a-89a7-717958605812 | DAY                   | 65.00 | DKK
 (4 rows)
 
 
@@ -203,10 +203,10 @@ left join products p_by_id on p_by_id.id = t.product_id
 order by t.id;
      id      | product_code |              product_id              |           code_product_id            | id_product_code | price | currency 
 -------------+--------------+--------------------------------------+--------------------------------------+-----------------+-------+----------
- LAB04-OLD-1 | SINGLE       | 46721e3a-e95c-4278-be47-513dcb039d27 | 46721e3a-e95c-4278-be47-513dcb039d27 | SINGLE          | 36.00 | DKK
- TICKET-1    | SINGLE       | 46721e3a-e95c-4278-be47-513dcb039d27 | 46721e3a-e95c-4278-be47-513dcb039d27 | SINGLE          | 36.00 | DKK
- TICKET-2    | SINGLE       | 46721e3a-e95c-4278-be47-513dcb039d27 | 46721e3a-e95c-4278-be47-513dcb039d27 | SINGLE          | 36.00 | DKK
- TICKET-3    | DAY          | 37d52661-85e5-4636-b35e-5f1380701ea6 | 37d52661-85e5-4636-b35e-5f1380701ea6 | DAY             | 65.00 | DKK
+ LAB04-OLD-1 | SINGLE       | c81c3855-0919-4b34-adf4-7394a8a817fd | c81c3855-0919-4b34-adf4-7394a8a817fd | SINGLE          | 36.00 | DKK
+ TICKET-1    | SINGLE       | c81c3855-0919-4b34-adf4-7394a8a817fd | c81c3855-0919-4b34-adf4-7394a8a817fd | SINGLE          | 36.00 | DKK
+ TICKET-2    | SINGLE       | c81c3855-0919-4b34-adf4-7394a8a817fd | c81c3855-0919-4b34-adf4-7394a8a817fd | SINGLE          | 36.00 | DKK
+ TICKET-3    | DAY          | 124190db-604e-491a-89a7-717958605812 | 124190db-604e-491a-89a7-717958605812 | DAY             | 65.00 | DKK
 (4 rows)
 
 -- Expected: zero rows once the backfill and dual-write are correct.
@@ -264,11 +264,11 @@ left join products p_by_id on p_by_id.id = t.product_id
 order by t.id;
        id       | product_code |              product_id              |           code_product_id            | id_product_code | price | currency 
 ----------------+--------------+--------------------------------------+--------------------------------------+-----------------+-------+----------
- LAB04-OLD-1    | SINGLE       | 46721e3a-e95c-4278-be47-513dcb039d27 | 46721e3a-e95c-4278-be47-513dcb039d27 | SINGLE          | 36.00 | DKK
- LAB04-OLD-LATE | SINGLE       | 46721e3a-e95c-4278-be47-513dcb039d27 | 46721e3a-e95c-4278-be47-513dcb039d27 | SINGLE          | 36.00 | DKK
- TICKET-1       | SINGLE       | 46721e3a-e95c-4278-be47-513dcb039d27 | 46721e3a-e95c-4278-be47-513dcb039d27 | SINGLE          | 36.00 | DKK
- TICKET-2       | SINGLE       | 46721e3a-e95c-4278-be47-513dcb039d27 | 46721e3a-e95c-4278-be47-513dcb039d27 | SINGLE          | 36.00 | DKK
- TICKET-3       | DAY          | 37d52661-85e5-4636-b35e-5f1380701ea6 | 37d52661-85e5-4636-b35e-5f1380701ea6 | DAY             | 65.00 | DKK
+ LAB04-OLD-1    | SINGLE       | c81c3855-0919-4b34-adf4-7394a8a817fd | c81c3855-0919-4b34-adf4-7394a8a817fd | SINGLE          | 36.00 | DKK
+ LAB04-OLD-LATE | SINGLE       | c81c3855-0919-4b34-adf4-7394a8a817fd | c81c3855-0919-4b34-adf4-7394a8a817fd | SINGLE          | 36.00 | DKK
+ TICKET-1       | SINGLE       | c81c3855-0919-4b34-adf4-7394a8a817fd | c81c3855-0919-4b34-adf4-7394a8a817fd | SINGLE          | 36.00 | DKK
+ TICKET-2       | SINGLE       | c81c3855-0919-4b34-adf4-7394a8a817fd | c81c3855-0919-4b34-adf4-7394a8a817fd | SINGLE          | 36.00 | DKK
+ TICKET-3       | DAY          | 124190db-604e-491a-89a7-717958605812 | 124190db-604e-491a-89a7-717958605812 | DAY             | 65.00 | DKK
 (5 rows)
 
 -- Expected: zero rows once the backfill and dual-write are correct.
@@ -318,9 +318,9 @@ begin
     end if;
 end;
 $$;
+psql:/work/database/postgres/experiments/lecture04/mismatch_probe.sql:22: NOTICE:  Database accepted the mismatched pair; writers and verification must prevent it
 DO
 rollback;
-psql:/work/database/postgres/experiments/lecture04/mismatch_probe.sql:22: NOTICE:  Database accepted the mismatched pair; writers and verification must prevent it
 ROLLBACK
 
 ===== database/postgres/experiments/lecture04/new_writer.sql =====
@@ -377,8 +377,8 @@ begin
     end if;
 end;
 $$;
-DO
 psql:/work/database/postgres/experiments/lecture04/new_writer.sql:54: NOTICE:  Unknown product ID rejected
+DO
 
 ===== database/postgres/migrations/032_require_ticket_product.sql =====
 -- Contract stage: run only after old-only writers have been retired.
@@ -470,9 +470,9 @@ begin
     end;
 end;
 $$;
+psql:/work/database/postgres/experiments/lecture04/remove_legacy.sql:37: NOTICE:  Expected failure: old writer refers to removed product_code
 DO
 \ir final_reader.sql
-psql:/work/database/postgres/experiments/lecture04/remove_legacy.sql:37: NOTICE:  Expected failure: old writer refers to removed product_code
 -- ID-only reader; safe after tickets.product_code is removed.
 select t.id, p.id as product_id, p.code as product_code,
        t.price, t.currency
@@ -481,13 +481,13 @@ join products p on p.id = t.product_id
 order by t.id;
          id         |              product_id              | product_code | price | currency 
 --------------------+--------------------------------------+--------------+-------+----------
- LAB04-NEW-1        | 37d52661-85e5-4636-b35e-5f1380701ea6 | DAY          | 65.00 | DKK
- LAB04-NEW-CONFLICT | 37d52661-85e5-4636-b35e-5f1380701ea6 | DAY          | 65.00 | DKK
- LAB04-OLD-1        | 46721e3a-e95c-4278-be47-513dcb039d27 | SINGLE       | 36.00 | DKK
- LAB04-OLD-LATE     | 46721e3a-e95c-4278-be47-513dcb039d27 | SINGLE       | 36.00 | DKK
- TICKET-1           | 46721e3a-e95c-4278-be47-513dcb039d27 | SINGLE       | 36.00 | DKK
- TICKET-2           | 46721e3a-e95c-4278-be47-513dcb039d27 | SINGLE       | 36.00 | DKK
- TICKET-3           | 37d52661-85e5-4636-b35e-5f1380701ea6 | DAY          | 65.00 | DKK
+ LAB04-NEW-1        | 124190db-604e-491a-89a7-717958605812 | DAY          | 65.00 | DKK
+ LAB04-NEW-CONFLICT | 124190db-604e-491a-89a7-717958605812 | DAY          | 65.00 | DKK
+ LAB04-OLD-1        | c81c3855-0919-4b34-adf4-7394a8a817fd | SINGLE       | 36.00 | DKK
+ LAB04-OLD-LATE     | c81c3855-0919-4b34-adf4-7394a8a817fd | SINGLE       | 36.00 | DKK
+ TICKET-1           | c81c3855-0919-4b34-adf4-7394a8a817fd | SINGLE       | 36.00 | DKK
+ TICKET-2           | c81c3855-0919-4b34-adf4-7394a8a817fd | SINGLE       | 36.00 | DKK
+ TICKET-3           | 124190db-604e-491a-89a7-717958605812 | DAY          | 65.00 | DKK
 (7 rows)
 
 \ir final_writer.sql
