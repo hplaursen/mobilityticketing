@@ -87,3 +87,19 @@ for (const [name, from, fromTime, toTime] of [
   if (!rejected) throw new Error(`${name}: ugyldigt input blev accepteret`);
   print(`OK: ${name} afvist`);
 }
+
+// A cancellation must update the copies in both stop-pair documents.
+const copies = { _id: { $in: ["LAB05:A", "LAB05:C"] }, "departures.tripId": "LAB05-T-OK" };
+const options = { arrayFilters: [{ "trip.tripId": "LAB05-T-OK" }] };
+const setStatus = status => m.journey_search.updateMany(copies,
+  { $set: { "departures.$[trip].status": status } }, options);
+try {
+  const change = setStatus("Cancelled");
+  if (change.modifiedCount !== 2 ||
+      ["STOP-AIRPORT", "STOP-CENTRAL"].some(to => search("CPH", "STOP-NORREPORT", to, start, end).length)) {
+    throw new Error("A cancelled departure remained visible in a stop-pair search.");
+  }
+  print("OK: aflysning opdaterede begge kopier og fjernede afgangen fra begge søgninger");
+} finally {
+  setStatus("Scheduled");
+}

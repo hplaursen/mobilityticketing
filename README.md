@@ -1,5 +1,7 @@
 # Compulsory Assignment 1 review guide
 
+[Week 48 hand-in and review guide](review-week-48.md)
+
 **Repository:** [mobilityticketing on GitHub](https://github.com/hplaursen/mobilityticketing). Make sure the lecturer and review group can access it.
 
 **Submitted commit:** Add the exact commit hash to the Moodle form.

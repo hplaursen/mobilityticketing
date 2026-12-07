@@ -14,3 +14,14 @@ Stop the databases:
 ```bash
 docker compose down
 ```
+
+For the hand-in, start only MongoDB and reset the lab documents before running the search, cancellation and validation checks.
+
+```sh
+docker compose up -d --wait mongo
+docker compose exec -T mongo mongosh --quiet --file /scripts/lecture05/reset.js
+docker compose exec -T mongo mongosh --quiet --file /scripts/lecture05/search.js
+docker compose exec -T mongo mongosh --quiet --file /scripts/lecture05/validation.js
+```
+
+See the [document model and results](database/mongodb/lecture05/search-results.md).

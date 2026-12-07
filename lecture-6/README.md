@@ -1,29 +1,33 @@
-# MobilityTicketing: Lecture 6 starter
+# MobilityTicketing Lecture 6
 
-Add Redis caching around your journey search. Continue in your existing repository, or use this starter with the lecture 5 fixture.
-
-You need Docker Desktop with Compose and .NET 8 or later for the optional C# helper. Start MongoDB and Redis from this directory:
+From this directory, start the databases and reset the search fixture. Docker Compose and .NET 8 are required. If port 6379 is in use, run `export LAB_REDIS_PORT=16379` before starting Compose and the app.
 
 ```sh
-docker compose up -d mongo redis
-docker compose exec -T redis redis-cli PING
+docker compose up -d --wait mongo redis
 docker compose exec -T mongo mongosh --quiet --file /scripts/lecture05/reset.js
+dotnet build database/redis/lecture06/CacheLab
+cache() { dotnet run --no-build --project database/redis/lecture06/CacheLab -- "$@"; }
+cache invalidate
+cache search
+cache search
+docker compose exec -T mongo mongosh --quiet --file /scripts/lecture05/updates.js.example
+cache search
+cache invalidate
+cache search
+cache search
 ```
 
-Run the uncached C# helper:
+Run the commands together to see the old result within the 30-second TTL. The update cancels the fixture trip in both copies. With that fixture reset again, run:
 
 ```sh
-dotnet run --project database/redis/lecture06/CacheLab
-```
-
-Expect only `LAB05-T-OK` and one MongoDB call. MongoDB is available at `localhost:27017`; Redis at `localhost:6379`. PostgreSQL setup is retained from the lecture 5 starter.
-
-The helper supplies the original `journey_search` query. Adapt it if you use the alternative collection. Implement your key function, cache-aside wrapper and failure handling in `database/redis/lecture06/`. Save the Lua script from the lab there. Record your observations in `docs/evidence/lecture06/README.md` and link them from your existing `docs/dossier.md`.
-
-Follow the Implementation lab in Moodle for the exercises and expected results. Redis persistence is disabled because it is a disposable cache for this lab.
-
-Stop the services:
-
-```sh
+docker compose exec -T mongo mongosh --quiet --file /scripts/lecture05/reset.js
+cache invalidate
+cache concurrent
+docker compose stop redis
+cache search
+docker compose start redis
+cache search
 docker compose down
 ```
+
+See the [results and cache policy](docs/evidence/lecture06/README.md).

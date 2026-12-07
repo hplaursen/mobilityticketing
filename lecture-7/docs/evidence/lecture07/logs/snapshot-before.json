@@ -1,0 +1,42 @@
+{
+  "Strategy": "snapshot",
+  "FromUtc": "2026-10-23T06:00:00Z",
+  "ToUtc": "2026-10-23T07:00:00Z",
+  "Rows": [
+    {
+      "RouteId": "R1",
+      "RouteName": "City Loop",
+      "ScheduledTripCount": 2,
+      "NextDepartureUtc": "2026-10-23T06:00:00Z"
+    },
+    {
+      "RouteId": "R2",
+      "RouteName": "Campus Line",
+      "ScheduledTripCount": 2,
+      "NextDepartureUtc": "2026-10-23T06:10:00Z"
+    },
+    {
+      "RouteId": "R3",
+      "RouteName": "Airport Express",
+      "ScheduledTripCount": 0,
+      "NextDepartureUtc": null
+    },
+    {
+      "RouteId": "R4",
+      "RouteName": "Harbour Shuttle",
+      "ScheduledTripCount": 0,
+      "NextDepartureUtc": null
+    }
+  ],
+  "ExecutedReadCommands": 1,
+  "MaterializedRoutes": 0,
+  "MaterializedTrips": 0,
+  "Commands": [
+    {
+      "Sql": "SELECT m.\u0022FromUtc\u0022, m.\u0022PublishedAt\u0022, m.\u0022Rows\u0022, m.\u0022ToUtc\u0022\nFROM (\n    SELECT from_utc AS \u0022FromUtc\u0022, to_utc AS \u0022ToUtc\u0022,\n           published_utc AS \u0022PublishedAt\u0022, rows::text AS \u0022Rows\u0022\n    FROM lab07.published_plans WHERE id = @p0\n) AS m\nLIMIT 2",
+      "Parameters": {
+        "p0": "morning"
+      }
+    }
+  ]
+}
